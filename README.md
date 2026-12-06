@@ -57,7 +57,7 @@ The original sites are three AI art reference galleries (poses, costumes, portra
 - **12 style presets and structured prompts**: No preset (follow the references), realistic portrait photography, Japanese/Korean magazine editorial, vintage film photography, 2.5D game key art, Japanese anime illustration, Makoto Shinkai-style anime film, Japanese black-and-white manga screentone, 3D next-gen character render, 3D designer toy figure, cyberpunk neon, and character design sheet (pure white background). Prompts are assembled automatically from the selected materials.
 - **11 AI image providers with advanced parameters**:
   - **Google Gemini**: `gemini-3.1-flash-image-preview`, `gemini-3-pro-image-preview`, `gemini-2.5-flash-image` (aspect ratio `aspectRatio`, resolution 1K/2K/4K)
-  - **OpenAI GPT Image**: `gpt-image-2.5`, `gpt-image-2`, `gpt-image-1.5`, `gpt-image-1` (`/v1/images/edits` with JSON URL input or multipart upload, size, quality, background transparency)
+  - **OpenAI GPT Image**: `gpt-image-2.5`, `gpt-image-2`, `gpt-image-1` (`/v1/images/edits` with JSON URL input or multipart upload, size, quality, background transparency)
   - **Alibaba Cloud Bailian Qwen**: `qwen-image-3.0-pro`, `qwen-image-2.1-pro`, `qwen-image-2.0-pro`, `qwen-image-edit-plus` (multi-image reference input via `multimodal-generation`, smart prompt rewriting `prompt_extend`, watermark toggle)
   - **ByteDance Volcano Ark Doubao**: `doubao-seedream-5-0`, `doubao-seedream-4-5-251128`, `doubao-seedream-4-0-250828`, `doubao-seededit-3-0-i2i-250628` (multi-image fusion `image: [...]`, 2K/4K resolution)
   - **PixAI**: `Tsubaki.3` and `Tsubaki.3 Flash` with resumable background tasks (aspect ratio, resolution, generation mode).

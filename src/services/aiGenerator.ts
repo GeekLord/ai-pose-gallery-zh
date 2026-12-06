@@ -52,7 +52,6 @@ export const PROVIDER_META: Record<
       { value: 'gpt-image-2.5-sunburst', label: 'gpt-image-2.5-sunburst' },
       { value: 'gpt-image-2.5-flare', label: 'gpt-image-2.5-flare' },
       { value: 'gpt-image-2', label: 'gpt-image-2' },
-      { value: 'gpt-image-1.5', label: 'gpt-image-1.5' },
       { value: 'gpt-image-1', label: 'gpt-image-1' },
       { value: 'custom', label: '自定义模型 ID' },
     ],
@@ -1751,7 +1750,7 @@ export async function generateCharacterImage(params: {
   let json: any
 
   // =========================================================================
-  // 协议 1: OpenAI GPT Image (gpt-image-2.5 / gpt-image-2 / gpt-image-1.5 / 1)
+  // 协议 1: OpenAI GPT Image (gpt-image-2.5 / gpt-image-2 / gpt-image-1)
   // =========================================================================
   if (provider === 'gpt') {
     const g = config.gptParams
