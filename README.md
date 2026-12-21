@@ -57,7 +57,7 @@ The original sites are three AI art reference galleries (poses, costumes, portra
 - **12 style presets and structured prompts**: No preset (follow the references), realistic portrait photography, Japanese/Korean magazine editorial, vintage film photography, 2.5D game key art, Japanese anime illustration, Makoto Shinkai-style anime film, Japanese black-and-white manga screentone, 3D next-gen character render, 3D designer toy figure, cyberpunk neon, and character design sheet (pure white background). Prompts are assembled automatically from the selected materials.
 - **11 AI image providers with advanced parameters**:
   - **Google Gemini**: `gemini-3.1-flash-image-preview`, `gemini-3-pro-image-preview`, `gemini-2.5-flash-image` (aspect ratio `aspectRatio`, resolution 1K/2K/4K)
-  - **OpenAI GPT Image**: `gpt-image-2.5`, `gpt-image-2`, `gpt-image-1` (`/v1/images/edits` with JSON URL input or multipart upload, size, quality, background transparency). In advanced parameters, Images Edits and Responses can pick 1K / 2K / 4K presets by aspect ratio; available sizes depend on the model and provider. The GPT Image 1 series uses standard sizes.
+  - **OpenAI GPT Image**: `gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`, `gpt-image-2.5`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-flare`, `gpt-image-2`, `gpt-image-1` (`/v1/images/edits` with JSON URL input or multipart upload, size, quality, background transparency). In advanced parameters, Images Edits and Responses can pick 1K / 2K / 4K presets by aspect ratio; available sizes depend on the model and provider. The GPT Image 1 series uses standard sizes.
   - **Alibaba Cloud Bailian Qwen**: `qwen-image-3.0-pro`, `qwen-image-2.1-pro`, `qwen-image-2.0-pro`, `qwen-image-edit-plus` (multi-image reference input via `multimodal-generation`, smart prompt rewriting `prompt_extend`, watermark toggle)
   - **ByteDance Volcano Ark Doubao**: `doubao-seedream-5-0`, `doubao-seedream-4-5-251128`, `doubao-seedream-4-0-250828`, `doubao-seededit-3-0-i2i-250628` (multi-image fusion `image: [...]`, 2K/4K resolution)
   - **PixAI**: `Tsubaki.3` and `Tsubaki.3 Flash` with resumable background tasks (aspect ratio, resolution, generation mode).
@@ -169,7 +169,7 @@ If you pick images in the web version (online or local `pnpm dev`) and want gene
 ├── thumbs/                 # Thumbnails (poses at root + depth/ + costume/ + portrait/)
 ├── img/                    # HD originals (poses at root + depth/ + costume/ + portrait/)
 ├── scripts/
-│   ├── download.py         # Four-site concurrent downloader (DATASET=all|pose|depth|costume|portrait)
+│   ├── download.py         # Source-site downloader (DATASET=all|pose|costume|portrait). Depth WebP, portrait originals, and Shisei are not fetched here.
 │   ├── i18n.py             # Japanese-to-Chinese dictionary and portrait hairstyle / costume tag mappings
 │   ├── apply_translation.py# Regenerates the three libraries' *-zh.json Chinese data and search indexes
 │   ├── verify.py           # Verifies local image completeness (existence / size / file headers)
@@ -182,7 +182,7 @@ If you pick images in the web version (online or local `pnpm dev`) and want gene
 
 ## Local development and build
 
-Requires **Node.js 20+** and **pnpm**:
+Requires **Node.js 20.19+ or 22.12+** and **pnpm 9+**:
 
 ```bash
 # 1. Install dependencies
@@ -198,7 +198,8 @@ pnpm build && pnpm lint
 ### Data and image maintenance scripts (Python 3)
 
 ```bash
-# Fetch / complete the images from the source sites (existing files are skipped, resumable)
+# Fetch the images the source sites can reproduce: pose, costume WebP, and portrait thumbnails.
+# Depth WebP, full-size portrait WebP, and Shisei images are not in this script. See its header.
 python3 scripts/download.py
 WORKERS=64 python3 scripts/download.py   # adjust concurrency
 

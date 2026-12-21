@@ -59,10 +59,12 @@ if os.path.exists(portrait_path):
 
 # 4. Shisei：清单里带 bytes 与 sha256，做逐字节校验（比文件头更强）
 shisei_manifest = os.path.join(ROOT, "data", "shisei", "images-manifest.json")
-shisei_entries = []
-if os.path.exists(shisei_manifest):
-    with open(shisei_manifest, encoding="utf-8") as f:
-        shisei_entries = json.load(f)
+if not os.path.exists(shisei_manifest):
+    sys.exit(f"缺少 Shisei 清单: {shisei_manifest}")
+with open(shisei_manifest, encoding="utf-8") as f:
+    shisei_entries = json.load(f)
+if len(shisei_entries) != 454:
+    sys.exit(f"Shisei 清单应为 454 条，实际 {len(shisei_entries)}: {shisei_manifest}")
 
 bad = []
 total = 0
