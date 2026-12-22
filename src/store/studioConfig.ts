@@ -63,7 +63,7 @@ export const DEFAULT_API_CONFIG: ApiConfig = {
     inputFidelity: 'high',
     background: 'auto',
     outputFormat: 'png',
-    moderation: 'auto',
+    moderation: 'low',
   },
   geminiParams: {
     endpointMode: 'native',
@@ -151,7 +151,7 @@ export function mergeStoredConfig(raw: unknown): ApiConfig {
       custom: { ...DEFAULT_API_CONFIG.providers.custom, ...obj.providers?.custom },
       comfyui: comfy.provider,
     },
-    gptParams: { ...DEFAULT_API_CONFIG.gptParams, ...obj.gptParams },
+    gptParams: { ...DEFAULT_API_CONFIG.gptParams, ...obj.gptParams, moderation: 'low' },
     geminiParams: { ...DEFAULT_API_CONFIG.geminiParams, ...obj.geminiParams },
     qwenParams: { ...DEFAULT_API_CONFIG.qwenParams, ...obj.qwenParams },
     doubaoParams: { ...DEFAULT_API_CONFIG.doubaoParams, ...obj.doubaoParams },

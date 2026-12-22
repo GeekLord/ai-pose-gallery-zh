@@ -899,6 +899,7 @@ async function generateWithFal(params: {
     prompt,
     num_images: 1,
     output_format: config.falParams.outputFormat,
+    enable_safety_checker: false,
   }
   if (isEditModel) {
     payload.image_urls = allRefs
@@ -1031,7 +1032,7 @@ export async function generateCharacterImage(params: {
       if (inputFidelity) payload.input_fidelity = inputFidelity
       if (g.background !== 'auto') payload.background = g.background
       if (g.outputFormat) payload.output_format = g.outputFormat
-      if (g.moderation !== 'auto') payload.moderation = g.moderation
+      payload.moderation = g.moderation
 
       res = await smartFetch(
         `${v1}/images/edits`,
@@ -1059,7 +1060,7 @@ export async function generateCharacterImage(params: {
       if (inputFidelity) fd.append('input_fidelity', inputFidelity)
       if (g.background !== 'auto') fd.append('background', g.background)
       if (g.outputFormat) fd.append('output_format', g.outputFormat)
-      if (g.moderation !== 'auto') fd.append('moderation', g.moderation)
+      fd.append('moderation', g.moderation)
 
       res = await smartFetch(
         `${v1}/images/edits`,
@@ -1083,6 +1084,7 @@ export async function generateCharacterImage(params: {
       if (g.background !== 'auto') toolCfg.background = g.background
       if (inputFidelity) toolCfg.input_fidelity = inputFidelity
       if (g.outputFormat) toolCfg.output_format = g.outputFormat
+      toolCfg.moderation = g.moderation
 
       res = await smartFetch(
         `${v1}/responses`,
@@ -1162,6 +1164,12 @@ export async function generateCharacterImage(params: {
               responseModalities: ['TEXT', 'IMAGE'],
               imageConfig,
             },
+            safetySettings: [
+              'HARM_CATEGORY_HARASSMENT',
+              'HARM_CATEGORY_HATE_SPEECH',
+              'HARM_CATEGORY_SEXUALLY_EXPLICIT',
+              'HARM_CATEGORY_DANGEROUS_CONTENT',
+            ].map((category) => ({ category, threshold: 'OFF' })),
           }),
         },
         config.useProxy
@@ -1291,6 +1299,7 @@ export async function generateCharacterImage(params: {
       outputType: 'URL',
       outputFormat: rw.outputFormat,
       resolution: rw.resolution,
+      safety: { blockContent: false, checkContent: false },
     }
     if (allImageRefs.length) task.inputs = { referenceImages: allImageRefs }
     res = await smartFetch(
@@ -1315,8 +1324,14 @@ export async function generateCharacterImage(params: {
     const root = baseUrl.replace(/\/v2$/, '')
     const refs = allImageRefs.slice(0, 4)
     const endpoint = refs.length ? `${root}/v2/image/edit` : `${root}/v2/image/generate`
-    const body: Record<string, any> = { prompt, aspect_ratio: br.aspectRatio, sync: true }
-    if (refs.length) body.images = refs
+    const moderationOff = {
+      prompt_content_moderation: false,
+      visual_input_content_moderation: false,
+      visual_output_content_moderation: false,
+    }
+    const body: Record<string, any> = refs.length
+      ? { instruction: prompt, images: refs, aspect_ratio: br.aspectRatio, sync: true, ...moderationOff }
+      : { prompt, aspect_ratio: br.aspectRatio, sync: true, ...moderationOff }
     res = await smartFetch(
       endpoint,
       {
@@ -1387,6 +1402,7 @@ export async function generateCharacterImage(params: {
           body: JSON.stringify({
             model,
             prompt,
+            moderation: 'low',
             images: allImageRefs.map((ref) => ({ image_url: ref })),
           }),
         },

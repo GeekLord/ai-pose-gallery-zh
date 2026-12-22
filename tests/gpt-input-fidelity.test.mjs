@@ -27,7 +27,7 @@ async function captureRequest(model, endpointMode, inputFidelity = 'high', usePr
       config: {
         activeProvider: 'gpt', providers: { gpt: { model, customModel, baseUrl: 'https://api.openai.com/v1', apiKey: 'test-key' } },
         imagePassMode: 'url', sendStitchedSheet: false, useProxy,
-        gptParams: { endpointMode, inputFidelity, size, quality: 'low', background: 'auto', outputFormat: 'png', moderation: 'auto' },
+        gptParams: { endpointMode, inputFidelity, size, quality: 'low', background: 'auto', outputFormat: 'png', moderation: 'low' },
       },
     })
     assert.equal(result.imageUrl, reference)
