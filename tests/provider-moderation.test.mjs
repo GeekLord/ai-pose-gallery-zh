@@ -77,6 +77,13 @@ test('Gemini native requests set the adjustable harm filters to OFF', async () =
   assert.deepEqual(request.payload.safetySettings.map((setting) => setting.threshold), ['OFF', 'OFF', 'OFF', 'OFF'])
 })
 
+test('GPT Image sends the stored moderation value', async () => {
+  const [request] = await capture(providerConfig('gpt', {
+    gptParams: { endpointMode: 'images_edits_json', size: '1024x1024', quality: 'low', inputFidelity: 'high', background: 'auto', outputFormat: 'png', moderation: 'low' },
+  }), () => Response.json({ data: [{ b64_json: reference.split(',')[1] }] }))
+  assert.equal(request.payload.moderation, 'low')
+})
+
 test('a custom OpenAI image edit sends moderation low', async () => {
   const [request] = await capture({
     ...providerConfig('custom'),

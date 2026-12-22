@@ -1032,7 +1032,7 @@ export async function generateCharacterImage(params: {
       if (inputFidelity) payload.input_fidelity = inputFidelity
       if (g.background !== 'auto') payload.background = g.background
       if (g.outputFormat) payload.output_format = g.outputFormat
-      payload.moderation = 'low'
+      payload.moderation = g.moderation
 
       res = await smartFetch(
         `${v1}/images/edits`,
@@ -1060,7 +1060,7 @@ export async function generateCharacterImage(params: {
       if (inputFidelity) fd.append('input_fidelity', inputFidelity)
       if (g.background !== 'auto') fd.append('background', g.background)
       if (g.outputFormat) fd.append('output_format', g.outputFormat)
-      fd.append('moderation', 'low')
+      fd.append('moderation', g.moderation)
 
       res = await smartFetch(
         `${v1}/images/edits`,
@@ -1084,7 +1084,7 @@ export async function generateCharacterImage(params: {
       if (g.background !== 'auto') toolCfg.background = g.background
       if (inputFidelity) toolCfg.input_fidelity = inputFidelity
       if (g.outputFormat) toolCfg.output_format = g.outputFormat
-      toolCfg.moderation = 'low'
+      toolCfg.moderation = g.moderation
 
       res = await smartFetch(
         `${v1}/responses`,
