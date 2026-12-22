@@ -63,7 +63,7 @@ export const DEFAULT_API_CONFIG: ApiConfig = {
     inputFidelity: 'high',
     background: 'auto',
     outputFormat: 'png',
-    moderation: 'auto',
+    moderation: 'low',
   },
   geminiParams: {
     endpointMode: 'native',

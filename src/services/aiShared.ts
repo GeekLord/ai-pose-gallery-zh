@@ -161,6 +161,7 @@ export const PROVIDER_META: Record<
     defaultBaseUrl: 'https://api.meta.ai/v1',
     docUrl: 'https://dev.meta.ai/docs/image-generation',
     models: [
+      { value: 'muse-image-2.0', label: 'muse-image-2.0' },
       { value: 'muse-image-1.0', label: 'muse-image-1.0' },
       { value: 'custom', label: '自定义模型 ID' },
     ],
